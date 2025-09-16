@@ -16,7 +16,7 @@ public class RandomNumberRecord {
 
     private LocalDateTime createdAt = LocalDateTime.now();
 
-    // ✅ Getters
+    // Getters
     public Long getId() {
         return id;
     }
@@ -33,7 +33,7 @@ public class RandomNumberRecord {
         return createdAt;
     }
 
-    // ✅ Setters
+    // Setters
     public void setId(Long id) {
         this.id = id;
     }
