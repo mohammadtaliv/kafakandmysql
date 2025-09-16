@@ -25,13 +25,13 @@ public class TopicManager {
             if (!topics.contains(topicName)) {
                 NewTopic topic = new NewTopic(topicName, partitions, replicationFactor);
                 adminClient.createTopics(Collections.singletonList(topic)).all().get();
-                System.out.printf("✅ Created topic: %s%n", topicName);
+                System.out.printf("Created topic: %s%n", topicName);
             } else {
-                System.out.printf("ℹ️ Topic already exists: %s%n", topicName);
+                System.out.printf("Topic already exists: %s%n", topicName);
             }
         } catch (ExecutionException e) {
             if (e.getCause() instanceof TopicExistsException) {
-                System.out.printf("⚠️ Topic already exists (handled): %s%n", topicName);
+                System.out.printf("Topic already exists (handled): %s%n", topicName);
             } else {
                 e.printStackTrace();
             }
